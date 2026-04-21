@@ -1,0 +1,31 @@
+{
+  "name": "tradingview-mcp-advanced",
+  "version": "1.1.0",
+  "description": "Advanced MCP bridge for TradingView Desktop via Chrome DevTools Protocol",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": {
+    "tv": "src/cli/index.js"
+  },
+  "exports": {
+    ".": "./src/server.js",
+    "./core": "./src/core/index.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "tv": "node src/cli/index.js",
+    "smoke:desktop": "node scripts/smoke_desktop_check.js",
+    "test": "node --test tests/pine_analyze.test.js tests/cli.test.js tests/replay.test.js tests/sanitization.test.js tests/drawing.test.js tests/project_files.test.js",
+    "test:e2e": "node --test tests/e2e.test.js",
+    "test:unit": "npm test",
+    "test:cli": "node --test tests/cli.test.js",
+    "test:all": "npm test && npm run test:e2e",
+    "test:verbose": "node --test --test-reporter=spec tests/pine_analyze.test.js tests/cli.test.js tests/replay.test.js tests/sanitization.test.js tests/drawing.test.js tests/project_files.test.js",
+    "test:count": "npm test -- --test-reporter=spec 2>&1 | tail -5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "chrome-remote-interface": "^0.33.2",
+    "zod": "^4.3.6"
+  }
+}

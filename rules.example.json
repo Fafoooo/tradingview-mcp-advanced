@@ -1,0 +1,28 @@
+{
+  "watchlist": ["BTCUSD", "ETHUSD", "SOLUSD"],
+  "default_timeframe": "240",
+  "bias_criteria": {
+    "bullish": [
+      "Market structure is making higher highs and higher lows",
+      "Price is above the session VWAP or key moving average",
+      "Momentum readings still leave room for continuation"
+    ],
+    "bearish": [
+      "Market structure is making lower highs and lower lows",
+      "Price is below the session VWAP or key moving average",
+      "Momentum supports downside continuation"
+    ],
+    "neutral": [
+      "Price is rotating inside a range with no clean break",
+      "Momentum is mixed or compressed",
+      "Execution should wait for clearer directional confirmation"
+    ]
+  },
+  "risk_rules": [
+    "Only take setups with a defined invalidation level",
+    "Avoid new positions directly into scheduled high-impact news",
+    "Stop after two low-quality trades in a row",
+    "Size risk from the stop, never from conviction"
+  ],
+  "notes": "Add anything you want the morning brief to consider: key macro events, session focus, symbols to avoid, or preferred setups."
+}
